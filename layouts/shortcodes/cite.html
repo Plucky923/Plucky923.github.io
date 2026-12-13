@@ -1,0 +1,7 @@
+{{- if .IsNamedParams -}}
+  {{- $n := .Get "entry" -}}
+  <span id="ref-{{ $n }}" class="scroll-mt-24">[{{ $n }}]</span>
+{{- else -}}
+  {{- $n := .Get 0 -}}
+  <sup><a href="{{ .Page.RelPermalink }}#ref-{{ $n }}" role="doc-biblioref">[{{ $n }}]{{ with .Get 1 }}{{ . }}{{ end }}</a></sup>
+{{- end -}}
